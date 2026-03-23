@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AGEPI - Tinerii care au schimbat lumea</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&family=Open+Sans:wght@400;600&display=swap');
+
+        :root {
+            --agepi-blue: #1a365d;
+            --agepi-gold: #fbbf24;
+            --success-green: #059669;
+        }
+
+        body {
+            font-family: 'Open Sans', sans-serif;
+            background-color: #f8fafc;
+            scroll-behavior: smooth;
+        }
+
+        h1, h2, h3 {
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        .sidebar {
+            background: linear-gradient(180deg, #1e3a8a 0%, #1e40af 100%);
+            transition: all 0.3s ease;
+        }
+
+        .nav-link {
+            transition: all 0.3s;
+            border-radius: 0.5rem;
+            margin: 0.25rem 0.75rem;
+        }
+
+        .nav-link:hover {
+            background: rgba(255, 255, 255, 0.1);
+            transform: translateX(5px);
+        }
+
+        .hero-gradient {
+            background: linear-gradient(135deg, #1e3a8a 0%, #4338ca 50%, #6d28d9 100%);
+        }
+
+        /* Hover Card Logic */
+        .inventor-card {
+            perspective: 1000px;
+            height: 400px;
+        }
+
+        .card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            text-align: center;
+            transition: transform 0.8s;
+            transform-style: preserve-3d;
+        }
+
+        .inventor-card:hover .card-inner {
+            transform: rotateY(180deg);
+        }
+
+        .card-front, .card-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            -webkit-backface-visibility: hidden;
+            backface-visibility: hidden;
+            border-radius: 1.5rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 2rem;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        .card-front {
+            background-color: white;
+            border: 1px solid #e2e8f0;
+        }
+
+        .card-back {
+            background-color: #1e3a8a;
+            color: white;
+            transform: rotateY(180deg);
+        }
+
+        .img-placeholder {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            background: #f1f5f9;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 4px solid var(--agepi-gold);
+            overflow: hidden;
+        }
+
+        .img-placeholder img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .exercise-section {
+            background: #1e293b;
+            color: #f1f5f9;
+            border-radius: 2rem;
+        }
+
+        .custom-input {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            transition: all 0.3s;
+        }
+
+        .custom-input:focus {
+            background: rgba(255, 255, 255, 0.1);
+            border-color: var(--agepi-gold);
+            outline: none;
+        }
+
+        .progress-bar {
+            height: 8px;
+            background: #e2e8f0;
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: var(--agepi-gold);
+            width: 0%;
+            transition: width 0.5s ease;
+        }
+
+        @keyframes spin-slow {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        .animate-spin-slow {
+            animation: spin-slow 12s linear infinite;
+        }
+    </style>
+</head>
+<body class="flex">
+
+<!-- Sidebar -->
+<aside class="sidebar w-64 fixed h-full text-white hidden lg:flex flex-col z-50">
+    <div class="p-6">
+        <div class="flex items-center gap-3 mb-2">
+            <i class="fas fa-lightbulb text-yellow-400 text-3xl"></i>
+            <span class="font-bold text-xl tracking-tight">AGEPI Lab</span>
+        </div>
+        <div class="text-[10px] uppercase text-blue-200 font-bold mb-8 opacity-70">Creat de Marcela Varzari</div>
+        <div class="text-xs uppercase text-blue-300 font-bold mb-4 tracking-widest">Etapa II: Inventatori</div>
+    </div>
+    
+    <nav class="flex-grow">
+        <a href="#acasa" class="nav-link flex items-center p-3 text-white">
+            <i class="fas fa-home w-6"></i> Acasă
+        </a>
+        <a href="#galerie" class="nav-link flex items-center p-3 text-white">
+            <i class="fas fa-users w-6"></i> Galeria Tinerilor
+        </a>
+        <a href="#teorie" class="nav-link flex items-center p-3 text-white">
+            <i class="fas fa-gavel w-6"></i> Proprietatea Intelectuală
+        </a>
+        <a href="#exercitii" class="nav-link flex items-center p-3 text-white">
+            <i class="fas fa-tasks w-6"></i> Centru de Testare
+        </a>
+    </nav>
+
+    <div class="p-6 border-t border-blue-800">
+        <p class="text-[10px] text-blue-300 uppercase tracking-tighter italic">Autor: Marcela Varzari</p>
+        <p class="text-[10px] text-blue-400 mt-2">© 2025 AGEPI Moldova</p>
+    </div>
+</aside>
+
+<!-- Main Content -->
+<main class="lg:ml-64 w-full">
+    
+    <!-- Hero -->
+    <section id="acasa" class="hero-gradient text-white py-24 px-8 relative overflow-hidden">
+        <div class="max-w-4xl mx-auto relative z-10">
+            <div class="flex items-center gap-2 mb-4">
+                <span class="bg-yellow-400 text-blue-900 px-3 py-1 rounded-full text-xs font-bold uppercase">Proiect Marcela Varzari</span>
+                <span class="bg-blue-900/50 text-white px-3 py-1 rounded-full text-xs font-bold uppercase">Concurs AGEPI</span>
+            </div>
+            <h1 class="text-5xl lg:text-7xl font-bold mb-6 leading-tight">Tineri care au <span class="text-yellow-400 italic">uimit</span> Planeta</h1>
+            <p class="text-xl text-blue-100 mb-8 max-w-2xl">Vârsta este doar un număr. De la televizoare la soluții ecologice, tinerii au demonstrat că mintea nu are limite. Învață cum să îți protejezi ideea cu ajutorul AGEPI.</p>
+            <div class="flex gap-4">
+                <a href="#galerie" class="bg-white text-blue-900 px-6 py-3 rounded-lg font-bold hover:bg-yellow-400 transition shadow-xl">Vezi Invențiile</a>
+                <a href="#exercitii" class="border-2 border-white/30 px-6 py-3 rounded-lg font-bold hover:bg-white/10 transition">Începe Cursul</a>
+            </div>
+        </div>
+        <!-- Decorations -->
+        <i class="fas fa-atom absolute top-10 right-10 text-9xl text-white/5 animate-spin-slow"></i>
+    </section>
+
+    <!-- Galeria Inventatorilor cu Hover Effect -->
+    <section id="galerie" class="py-20 px-8 bg-white">
+        <div class="max-w-6xl mx-auto">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold text-gray-800 mb-4">Tineri Vizionari</h2>
+                <p class="text-gray-500 mb-6">Pune mouse-ul peste un card pentru a vedea cine este inventatorul și povestea lui!</p>
+                <div class="h-1.5 w-24 bg-yellow-400 mx-auto rounded-full"></div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10">
+                
+                <!-- Inventor 1: Louis Braille -->
+                <div class="inventor-card">
+                    <div class="card-inner">
+                        <div class="card-front">
+                            <div class="img-placeholder">
+                                <i class="fas fa-braille text-4xl text-blue-600"></i>
+                            </div>
+                            <h3 class="text-2xl font-bold text-blue-900">Louis Braille</h3>
+                            <p class="text-gray-500 font-bold mb-4">15 ANI</p>
+                            <span class="text-sm text-blue-600 font-bold uppercase tracking-widest">Vezi detalii <i class="fas fa-arrow-right ml-1"></i></span>
+                        </div>
+                        <div class="card-back">
+                            <h4 class="text-xl font-bold mb-4">Alfabetul Orbilor</h4>
+                            <p class="text-sm text-blue-100 leading-relaxed mb-6">
+                                După ce și-a pierdut vederea la 3 ani, Louis a adaptat un sistem militar de "scriere nocturnă" într-un cod de 6 puncte, eliberând mințile a milioane de oameni.
+                            </p>
+                            <div class="bg-white/10 p-3 rounded-lg text-xs italic">
+                                "Accesul la comunicare este accesul la libertate."
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Inventor 2: Philo Farnsworth -->
+                <div class="inventor-card">
+                    <div class="card-inner">
+                        <div class="card-front">
+                            <div class="img-placeholder">
+                                <i class="fas fa-tv text-4xl text-yellow-600"></i>
+                            </div>
+                            <h3 class="text-2xl font-bold text-yellow-900">Philo Farnsworth</h3>
+                            <p class="text-gray-500 font-bold mb-4">14 ANI</p>
+                            <span class="text-sm text-yellow-600 font-bold uppercase tracking-widest">Vezi detalii <i class="fas fa-arrow-right ml-1"></i></span>
+                        </div>
+                        <div class="card-back" style="background-color: #854d0e;">
+                            <h4 class="text-xl font-bold mb-4">Televiziunea Electronică</h4>
+                            <p class="text-sm text-yellow-50 leading-relaxed mb-6">
+                                Privind rândurile arate de tatăl său pe câmp, Philo și-a dat seama că imaginile pot fi transmise electronic, rând cu rând.
+                            </p>
+                            <div class="bg-black/20 p-3 rounded-lg text-xs italic">
+                                Primul brevet l-a obținut la doar 21 de ani!
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Inventor 3: Jack Andraka -->
+                <div class="inventor-card">
+                    <div class="card-inner">
+                        <div class="card-front">
+                            <div class="img-placeholder">
+                                <i class="fas fa-microscope text-4xl text-indigo-600"></i>
+                            </div>
+                            <h3 class="text-2xl font-bold text-indigo-900">Jack Andraka</h3>
+                            <p class="text-gray-500 font-bold mb-4">15 ANI</p>
+                            <span class="text-sm text-indigo-600 font-bold uppercase tracking-widest">Vezi detalii <i class="fas fa-arrow-right ml-1"></i></span>
+                        </div>
+                        <div class="card-back" style="background-color: #3730a3;">
+                            <h4 class="text-xl font-bold mb-4">Detecția Cancerului</h4>
+                            <p class="text-sm text-indigo-50 leading-relaxed mb-6">
+                                Respins de 199 de laboratoare, Jack nu s-a lăsat. A creat un test de 3 cenți care este de 168 de ori mai rapid decât metodele clasice.
+                            </p>
+                            <div class="bg-white/10 p-3 rounded-lg text-xs italic">
+                                Puterea curiozității nu are margini.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Inventor 4: Ann Makosinski -->
+                <div class="inventor-card">
+                    <div class="card-inner">
+                        <div class="card-front">
+                            <div class="img-placeholder">
+                                <i class="fas fa-bolt text-4xl text-green-600"></i>
+                            </div>
+                            <h3 class="text-2xl font-bold text-green-900">Ann Makosinski</h3>
+                            <p class="text-gray-500 font-bold mb-4">15 ANI</p>
+                            <span class="text-sm text-green-600 font-bold uppercase tracking-widest">Vezi detalii <i class="fas fa-arrow-right ml-1"></i></span>
+                        </div>
+                        <div class="card-back" style="background-color: #065f46;">
+                            <h4 class="text-xl font-bold mb-4">Lanterna Termică</h4>
+                            <p class="text-sm text-green-50 leading-relaxed mb-6">
+                                A inventat lanterna care funcționează fără baterii, doar cu căldura corpului, pentru a ajuta copiii din țările sărace să învețe noaptea.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Inventor 5: Boyan Slat -->
+                <div class="inventor-card">
+                    <div class="card-inner">
+                        <div class="card-front">
+                            <div class="img-placeholder">
+                                <i class="fas fa-tint text-4xl text-cyan-600"></i>
+                            </div>
+                            <h3 class="text-2xl font-bold text-cyan-900">Boyan Slat</h3>
+                            <p class="text-gray-500 font-bold mb-4">16 ANI</p>
+                            <span class="text-sm text-cyan-600 font-bold uppercase tracking-widest">Vezi detalii <i class="fas fa-arrow-right ml-1"></i></span>
+                        </div>
+                        <div class="card-back" style="background-color: #155e75;">
+                            <h4 class="text-xl font-bold mb-4">The Ocean Cleanup</h4>
+                            <p class="text-sm text-cyan-50 leading-relaxed mb-6">
+                                În timp ce alții spuneau că e imposibil, Boyan a proiectat la 16 ani o barieră plutitoare pasivă care folosește curenții oceanici pentru a aduna plasticul.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Inventor 6: George Nissen -->
+                <div class="inventor-card">
+                    <div class="card-inner">
+                        <div class="card-front">
+                            <div class="img-placeholder">
+                                <i class="fas fa-dumbbell text-4xl text-orange-600"></i>
+                            </div>
+                            <h3 class="text-2xl font-bold text-orange-900">George Nissen</h3>
+                            <p class="text-gray-500 font-bold mb-4">16 ANI</p>
+                            <span class="text-sm text-orange-600 font-bold uppercase tracking-widest">Vezi detalii <i class="fas fa-arrow-right ml-1"></i></span>
+                        </div>
+                        <div class="card-back" style="background-color: #9a3412;">
+                            <h4 class="text-xl font-bold mb-4">Trambulina Modernă</h4>
+                            <p class="text-sm text-orange-50 leading-relaxed mb-6">
+                                Fost gimnast, a întins o pânză peste un cadru metalic în garajul tatălui său. Așa a apărut unul dintre cele mai populare echipamente sportive.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Sectiune Teorie -->
+    <section id="teorie" class="py-20 px-8 bg-slate-100">
+        <div class="max-w-5xl mx-auto">
+            <h2 class="text-3xl font-bold mb-10 text-center">Protejează-ți geniul cu AGEPI</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <div class="bg-white p-8 rounded-xl shadow-sm border-l-8 border-blue-600">
+                    <h4 class="font-bold text-xl mb-4 text-blue-900"><i class="fas fa-file-signature mr-2"></i> Brevetul de Invenție</h4>
+                    <p class="text-gray-600 leading-relaxed">Este documentul eliberat de **AGEPI** care îți oferă dreptul exclusiv de a folosi și vinde invenția ta. Fără brevet, oricine poate copia ideea ta gratuit!</p>
+                </div>
+                <div class="bg-white p-8 rounded-xl shadow-sm border-l-8 border-yellow-500">
+                    <h4 class="font-bold text-xl mb-4 text-yellow-900"><i class="fas fa-trademark mr-2"></i> Marca Comercială</h4>
+                    <p class="text-gray-600 leading-relaxed">Numele „iPhone” sau logoul „Apple” sunt mărci. Ele te ajută să fii recunoscut în fața clienților și să nu fii confundat cu alții.</p>
+                </div>
+                <div class="bg-white p-8 rounded-xl shadow-sm border-l-8 border-purple-600">
+                    <h4 class="font-bold text-xl mb-4 text-purple-900"><i class="fas fa-copyright mr-2"></i> Dreptul de Autor</h4>
+                    <p class="text-gray-600 leading-relaxed">Protejează desenele, textele, muzica sau codul de programare. Marcela Varzari deține dreptul de autor asupra acestui design!</p>
+                </div>
+                <div class="bg-white p-8 rounded-xl shadow-sm border-l-8 border-green-600">
+                    <h4 class="font-bold text-xl mb-4 text-green-900"><i class="fas fa-university mr-2"></i> Academia AGEPI</h4>
+                    <p class="text-gray-600 leading-relaxed">Un loc unde tinerii inventatori din Moldova primesc suport și educație gratuită despre cum să-și transforme ideile în afaceri.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Exercitii Interactive -->
+    <section id="exercitii" class="py-20 px-8">
+        <div class="max-w-4xl mx-auto exercise-section p-12 shadow-2xl">
+            <div class="text-center mb-10">
+                <h2 class="text-3xl font-bold text-yellow-400 mb-2 tracking-tight">Laboratorul de Testare</h2>
+                <p class="text-slate-400">Verifică cunoștințele dobândite în etapa II</p>
+            </div>
+
+            <div class="mb-10">
+                <div class="flex justify-between text-xs font-bold mb-2 uppercase tracking-widest text-slate-400">
+                    <span>Evoluția cursului</span>
+                    <span id="progress-text">0% finalizat</span>
+                </div>
+                <div class="progress-bar">
+                    <div id="progress-fill" class="progress-fill"></div>
+                </div>
+            </div>
+
+            <!-- Quiz 1 -->
+            <div class="space-y-8">
+                <div class="bg-slate-800/50 p-8 rounded-2xl border border-slate-700">
+                    <p class="text-lg mb-6 font-semibold"><i class="fas fa-question-circle text-yellow-400 mr-2"></i> Întrebarea 1: Care dintre tineri a inventat un sistem de detecție a cancerului la 15 ani?</p>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <button onclick="checkQ(1, false, this)" class="text-left p-4 rounded-xl bg-slate-700 hover:bg-slate-600 border border-slate-600 transition flex items-center gap-3">
+                            <span class="w-8 h-8 rounded-full bg-slate-800 flex items-center justify-center text-xs">A</span> Louis Braille
+                        </button>
+                        <button onclick="checkQ(1, true, this)" class="text-left p-4 rounded-xl bg-slate-700 hover:bg-slate-600 border border-slate-600 transition flex items-center gap-3">
+                            <span class="w-8 h-8 rounded-full bg-slate-800 flex items-center justify-center text-xs">B</span> Jack Andraka
+                        </button>
+                        <button onclick="checkQ(1, false, this)" class="text-left p-4 rounded-xl bg-slate-700 hover:bg-slate-600 border border-slate-600 transition flex items-center gap-3">
+                            <span class="w-8 h-8 rounded-full bg-slate-800 flex items-center justify-center text-xs">C</span> Boyan Slat
+                        </button>
+                        <button onclick="checkQ(1, false, this)" class="text-left p-4 rounded-xl bg-slate-700 hover:bg-slate-600 border border-slate-600 transition flex items-center gap-3">
+                            <span class="w-8 h-8 rounded-full bg-slate-800 flex items-center justify-center text-xs">D</span> George Nissen
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Quiz 2 -->
+                <div class="bg-slate-800/50 p-8 rounded-2xl border border-slate-700">
+                    <p class="text-lg mb-6 font-semibold"><i class="fas fa-edit text-green-400 mr-2"></i> Întrebarea 2: Cum se numește documentul care protejează design-ul unei pungi de hârtie sau al unui motor?</p>
+                    <input type="text" id="ans2" class="w-full custom-input p-4 rounded-xl mb-4" placeholder="Scrie răspunsul tău aici...">
+                    <button onclick="checkQ2()" class="bg-yellow-500 text-blue-900 font-bold px-8 py-3 rounded-xl hover:bg-yellow-400 transition w-full md:w-auto">Verifică Răspunsul</button>
+                    <p id="msg2" class="mt-4 p-3 rounded-lg hidden text-center"></p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-blue-950 text-white py-16 px-8 border-t border-blue-900">
+        <div class="max-w-6xl mx-auto flex flex-col md:flex-row justify-between items-center gap-10">
+            <div class="text-center md:text-left">
+                <div class="flex items-center gap-3 mb-4 justify-center md:justify-start">
+                    <i class="fas fa-lightbulb text-yellow-400 text-3xl"></i>
+                    <span class="font-bold text-2xl tracking-tighter">AGEPI Junior</span>
+                </div>
+                <p class="text-blue-300 max-w-sm">O platformă dedicată minților strălucite din Republica Moldova. Viitorul se construiește azi.</p>
+            </div>
+            
+            <div class="bg-white/5 p-6 rounded-2xl border border-white/10 text-center">
+                <h4 class="font-bold text-yellow-400 mb-2 uppercase tracking-widest text-sm">Creatoarea Proiectului</h4>
+                <p class="text-2xl font-bold">Marcela Varzari</p>
+                <p class="text-blue-400 text-sm mt-1 italic">Ediția 2025 - Etapa de Concurs</p>
+            </div>
+
+            <div class="flex flex-col items-center md:items-end">
+                <div class="flex gap-6 mb-6 text-2xl text-blue-300">
+                    <i class="fab fa-facebook-square hover:text-white cursor-pointer transition"></i>
+                    <i class="fab fa-linkedin hover:text-white cursor-pointer transition"></i>
+                    <i class="fab fa-instagram hover:text-white cursor-pointer transition"></i>
+                </div>
+                <p class="text-xs opacity-40">Proiect educațional AGEPI</p>
+            </div>
+        </div>
+    </footer>
+
+</main>
+
+<script>
+    let completed = [false, false];
+
+    function updateProgress() {
+        const count = completed.filter(x => x).length;
+        const percent = (count / 2) * 100;
+        document.getElementById('progress-fill').style.width = percent + '%';
+        document.getElementById('progress-text').innerText = Math.round(percent) + '% finalizat';
+    }
+
+    function checkQ(id, isCorrect, btn) {
+        if(completed[id-1]) return;
+        
+        if(isCorrect) {
+            btn.classList.add('bg-green-600', 'border-green-400', 'text-white');
+            btn.innerHTML += ' <i class="fas fa-check-circle ml-2"></i>';
+            completed[id-1] = true;
+        } else {
+            btn.classList.add('bg-red-600', 'border-red-400', 'text-white');
+            setTimeout(() => {
+                btn.classList.remove('bg-red-600', 'border-red-400', 'text-white');
+            }, 1000);
+        }
+        updateProgress();
+    }
+
+    function checkQ2() {
+        if(completed[1]) return;
+        const val = document.getElementById('ans2').value.trim().toLowerCase();
+        const msg = document.getElementById('msg2');
+        msg.classList.remove('hidden', 'bg-green-500/20', 'text-green-400', 'bg-red-500/20', 'text-red-400');
+
+        if(val === 'brevet' || val === 'brevet de inventie' || val === 'brevet de invenție') {
+            msg.innerText = "Excelent! Marcela este mândră de tine. Brevetul este soluția!";
+            msg.classList.add('hidden', 'block', 'bg-green-500/20', 'text-green-400');
+            completed[1] = true;
+        } else {
+            msg.innerText = "Nu chiar. Gândește-te la documentul eliberat de AGEPI pentru o invenție.";
+            msg.classList.add('hidden', 'block', 'bg-red-500/20', 'text-red-400');
+        }
+        updateProgress();
+    }
+</script>
+
+</body>
+</html>
